@@ -30,7 +30,7 @@ export function OrbitalAvatar({ user, size = 'md', online = false, live = false,
         className={cn(
           'pointer-events-none absolute rounded-full border animate-sigma-orbit-slow',
           s.ring,
-          live ? 'border-destructive/60' : 'border-white/15',
+          live ? 'border-destructive/60' : 'border-foreground/15',
         )}
       >
         <span
@@ -48,13 +48,13 @@ export function OrbitalAvatar({ user, size = 'md', online = false, live = false,
         />
       )}
 
-      <Avatar className={cn(s.box, 'ring-1 ring-white/10')}>
+      <Avatar className={cn(s.box, 'ring-1 ring-border/70')}>
         <AvatarImage src={user.avatar_url || undefined} alt={user.display_name} />
         <AvatarFallback className={cn('bg-secondary font-bold', s.text)}>{initial}</AvatarFallback>
       </Avatar>
 
       {online && !live && (
-        <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-background bg-emerald-500" />
+        <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-background bg-sigma-cyan" />
       )}
     </span>
   );

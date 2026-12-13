@@ -11,12 +11,12 @@ export function LiveBadge({ className, label = 'LIVE' }: { className?: string; l
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-md bg-destructive px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-destructive-foreground',
+        'inline-flex items-center gap-1.5 rounded-lg border border-destructive/30 bg-destructive px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-destructive-foreground shadow-lg',
         className,
       )}
     >
       <span className="relative flex h-1.5 w-1.5">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-destructive-foreground/70 animate-sigma-pulse-ring" />
+        <span className="absolute inline-flex h-full w-full animate-sigma-pulse-ring rounded-full bg-destructive-foreground/70" />
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-destructive-foreground" />
       </span>
       {label}
@@ -28,7 +28,7 @@ export function ViewerCount({ count, className }: { count: number; className?: s
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 rounded-md border border-white/10 bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-md',
+        'inline-flex items-center gap-1.5 rounded-lg border border-border/30 bg-background/75 px-2 py-1 text-[10px] font-semibold text-foreground shadow-lg backdrop-blur-xl',
         className,
       )}
     >

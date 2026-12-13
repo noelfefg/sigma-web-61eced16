@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -18,7 +18,7 @@
   --card-foreground: hsl(222 47% 11%);
   --popover: hsl(0 0% 100%);
   --popover-foreground: hsl(222 47% 11%);
-  --primary: hsl(0 0% 16%);
+  --primary: hsl(258 82% 55%);
   --primary-foreground: hsl(0 0% 100%);
   --secondary: hsl(220 14% 92%);
   --secondary-foreground: hsl(222 47% 11%);
@@ -37,10 +37,12 @@
   --ring: hsl(220 9% 40%);
 
   /* SIGMA brand colors - anchored to #282828 black */
-  --sigma-primary: hsl(0 0% 16%);
-  --sigma-primary-hover: hsl(0 0% 10%);
-  --sigma-accent: hsl(0 0% 24%);
-  --sigma-accent-hover: hsl(0 0% 16%);
+  --sigma-primary: hsl(258 82% 55%);
+  --sigma-primary-hover: hsl(258 82% 48%);
+  --sigma-accent: hsl(190 88% 42%);
+  --sigma-accent-hover: hsl(190 88% 36%);
+  --sigma-violet: hsl(258 82% 55%);
+  --sigma-cyan: hsl(190 88% 42%);
   --sigma-dark: hsl(220 14% 96%);
   --sigma-card: hsl(0 0% 100%);
   --sigma-border: hsl(220 13% 88%);
@@ -58,9 +60,9 @@
   --sigma-text: hsl(222 47% 11%);
   --sigma-muted: hsl(220 9% 46%);
   --sigma-silver: hsl(220 9% 60%);
-  --sigma-glow: hsla(0 0% 0% / 0.08);
-
-  --radius: 0.75rem;
+  --sigma-glow: hsla(258 82% 55% / 0.16);
+  --sigma-hero-glow: hsla(258 82% 55% / 0.10);
+  --radius: 0.875rem;
 }
 
 
@@ -71,8 +73,8 @@
   --card-foreground: hsl(0 0% 96%);
   --popover: hsl(0 0% 9%);
   --popover-foreground: hsl(0 0% 96%);
-  --primary: hsl(0 0% 92%);
-  --primary-foreground: hsl(0 0% 4%);
+  --primary: hsl(258 90% 68%);
+  --primary-foreground: hsl(0 0% 100%);
   --secondary: hsl(0 0% 13%);
   --secondary-foreground: hsl(0 0% 96%);
   --muted: hsl(0 0% 13%);
@@ -86,6 +88,12 @@
   --ring: hsl(0 0% 55%);
 
   /* Sigma palette */
+  --sigma-violet: hsl(258 90% 68%);
+  --sigma-cyan: hsl(190 95% 60%);
+  --sigma-primary: hsl(258 90% 68%);
+  --sigma-primary-hover: hsl(258 90% 74%);
+  --sigma-accent: hsl(190 95% 60%);
+  --sigma-accent-hover: hsl(190 95% 68%);
   --sigma-black: hsl(0 0% 3%);
   --sigma-bg: hsl(0 0% 5%);
   --sigma-surface: hsl(0 0% 8%);
@@ -94,7 +102,8 @@
   --sigma-text: hsl(0 0% 96%);
   --sigma-muted: hsl(0 0% 56%);
   --sigma-silver: hsl(0 0% 81%);
-  --sigma-glow: hsla(0 0% 100% / 0.18);
+  --sigma-glow: hsla(258 90% 68% / 0.28);
+  --sigma-hero-glow: hsla(258 90% 68% / 0.16);
 }
 
 
@@ -138,10 +147,23 @@
   }
 
   body {
-    @apply bg-background text-foreground overflow-x-hidden;
+    @apply bg-background text-foreground overflow-x-hidden antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     width: 100%;
     max-width: 100vw;
+    background-image:
+      radial-gradient(ellipse 65% 38% at 8% -8%, var(--sigma-hero-glow), transparent 72%),
+      radial-gradient(ellipse 42% 30% at 100% 12%, color-mix(in srgb, var(--sigma-cyan) 7%, transparent), transparent 75%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--sigma-violet) 38%, transparent);
+    color: var(--foreground);
   }
 
   * {
@@ -798,22 +820,62 @@ html {
    ============================================================ */
 @layer components {
   .sigma-glass {
-    background: var(--sigma-surface-soft);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--sigma-surface) 82%, transparent), var(--sigma-surface-soft));
     border: 1px solid var(--sigma-border-soft);
     backdrop-filter: blur(24px) saturate(140%);
     -webkit-backdrop-filter: blur(24px) saturate(140%);
-    box-shadow: 0 20px 80px hsla(0 0% 0% / 0.35);
+    box-shadow: 0 18px 55px hsla(0 0% 0% / 0.22), inset 0 1px 0 color-mix(in srgb, var(--foreground) 4%, transparent);
   }
 
   .sigma-glass-strong {
-    background: color-mix(in srgb, var(--sigma-surface) 82%, transparent);
+    background: color-mix(in srgb, var(--sigma-surface) 90%, transparent);
     border: 1px solid var(--sigma-border-soft);
     backdrop-filter: blur(28px) saturate(150%);
     -webkit-backdrop-filter: blur(28px) saturate(150%);
+    box-shadow: 0 24px 80px hsla(0 0% 0% / 0.28), inset 0 1px 0 color-mix(in srgb, var(--foreground) 5%, transparent);
   }
 
   .sigma-glow {
-    box-shadow: 0 0 0 1px var(--sigma-border-soft), 0 0 32px -8px var(--sigma-glow);
+    border-color: color-mix(in srgb, var(--sigma-violet) 35%, var(--sigma-border-soft));
+    box-shadow: 0 18px 50px -18px var(--sigma-glow), 0 0 32px -16px var(--sigma-cyan);
+  }
+
+  .sigma-button-primary {
+    background: linear-gradient(115deg, var(--sigma-violet), color-mix(in srgb, var(--sigma-violet) 58%, var(--sigma-cyan)));
+    box-shadow: 0 8px 24px -12px var(--sigma-violet), inset 0 1px 0 hsla(0 0% 100% / 0.2);
+  }
+
+  .sigma-button-primary:hover {
+    filter: brightness(1.1) saturate(1.08);
+    box-shadow: 0 12px 30px -12px var(--sigma-violet), 0 0 22px -12px var(--sigma-cyan), inset 0 1px 0 hsla(0 0% 100% / 0.25);
+  }
+
+  .sigma-brand-text {
+    background: linear-gradient(100deg, var(--sigma-violet) 5%, color-mix(in srgb, var(--sigma-violet) 40%, var(--foreground)) 45%, var(--sigma-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .sigma-active-nav {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--sigma-violet) 20%, transparent), color-mix(in srgb, var(--sigma-cyan) 8%, transparent));
+    border: 1px solid color-mix(in srgb, var(--sigma-violet) 22%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 5%, transparent);
+  }
+
+  .sigma-hero {
+    background:
+      radial-gradient(circle at 88% 24%, color-mix(in srgb, var(--sigma-cyan) 13%, transparent), transparent 28%),
+      radial-gradient(circle at 64% 110%, color-mix(in srgb, var(--sigma-violet) 22%, transparent), transparent 46%),
+      linear-gradient(145deg, color-mix(in srgb, var(--sigma-surface) 92%, transparent), var(--sigma-surface-soft));
+  }
+
+  .sigma-auth-backdrop {
+    background: radial-gradient(ellipse at top, color-mix(in srgb, var(--sigma-violet) 16%, var(--background)), var(--background) 68%);
+  }
+
+  .sigma-auth-vignette {
+    background: radial-gradient(ellipse at center, transparent 0%, color-mix(in srgb, var(--background) 72%, transparent) 100%);
   }
 
   .sigma-sheen {

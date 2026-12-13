@@ -2,9 +2,7 @@ import { forwardRef, HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface GlassCardProps extends HTMLAttributes<HTMLDivElement> {
-  /** Adds a hover sheen sweep. */
   interactive?: boolean;
-  /** Uses an opaque-ish surface instead of pure translucency. */
   solid?: boolean;
 }
 
@@ -14,9 +12,9 @@ export const GlassCard = forwardRef<HTMLDivElement, GlassCardProps>(
     <div
       ref={ref}
       className={cn(
-        'rounded-3xl',
+        'rounded-[1.5rem]',
         solid ? 'sigma-glass-strong' : 'sigma-glass',
-        interactive && 'sigma-sheen transition-transform duration-300 hover:-translate-y-0.5',
+        interactive && 'sigma-sheen transition-all duration-300 hover:-translate-y-1 hover:sigma-glow',
         className,
       )}
       {...props}
