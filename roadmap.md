@@ -1,4 +1,6 @@
 # Sigma update
+- [ ] Modernize the core frontend with responsive dark glass surfaces, violet/cyan accents, polished controls, and clearer interaction states.
+- [ ] Verify the refreshed desktop and mobile experience in the running preview.
 - [x] Review uploaded frontend brief against the existing Cloud-connected app.
 - [ ] Reorganize navigation into a clean header, responsive bottom bar, and complete menu without removing destinations.
 - [ ] Make interface sounds optional and off by default in Settings.
